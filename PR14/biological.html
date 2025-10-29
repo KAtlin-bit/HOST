@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Биологические системы</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .interactive-container {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid #4a6491;
+        }
+        
+        .diagram {
+            background: white;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        button {
+            background: #4a6491;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #3a5479;
+        }
+        
+        .image-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .image-item {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+        
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .neuron {
+            width: 40px;
+            height: 40px;
+            background: #4a6491;
+            border-radius: 50%;
+            position: relative;
+            margin: 10px;
+            display: inline-block;
+        }
+        
+        .axon {
+            width: 100px;
+            height: 2px;
+            background: #4a6491;
+            position: absolute;
+            top: 50%;
+            right: -100px;
+        }
+        
+        .synapse {
+            width: 10px;
+            height: 10px;
+            background: #e74c3c;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            right: -5px;
+            transform: translateY(-50%);
+        }
+        
+        .active {
+            background: #e74c3c;
+            box-shadow: 0 0 10px #e74c3c;
+        }
+        
+        .placeholder-img {
+            width: 100%;
+            height: 200px;
+            background: #e8f4f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            color: #4a6491;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Контроль в мире систем</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="biological.html">Биологические системы</a></li>
+                <li><a href="technical.html">Технические системы</a></li>
+                <li><a href="social.html">Социальные системы</a></li>
+                <li><a href="economic.html">Экономические системы</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Контроль в биологических системах</h2>
+            <p>В биологических системах контроль - это сложная оркестровка жизни. Каждая клетка, каждый орган, каждая система организма - это участники великого оркестра, где дирижер - ДНК.</p>
+            
+            <h3>Генная регуляция</h3>
+            <p>Контроль заключается в точной «программировании» синтеза белков, отвечающих за все процессы жизнедеятельности. Это достигается с помощью сложных механизмов регуляции экспрессии генов, где каждая «нота» звучит в нужное время и с нужной силой.</p>
+            
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="placeholder-img">Изображение генной регуляции</div>
+                    <p class="image-caption">Схема регуляции генной экспрессии</p>
+                </div>
+            </div>
+
+            <h3>Нервная система</h3>
+            <p>В нейронах происходит «контроль» за мыслительными процессами, поведением и реакцией на внешние раздражители. Синаптическая передача - это как дирижер, управляющий оркестром нейронов.</p>
+            
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="placeholder-img">Изображение нервной системы</div>
+                    <p class="image-caption">Строение нейрона и синапсов</p>
+                </div>
+            </div>
+
+            <h3>Гормональная регуляция</h3>
+            <p>Эндокринная система осуществляет контроль через выделение гормонов в кровь. Эти химические посредники регулируют метаболизм, рост, развитие и многие другие функции организма.</p>
+
+            <div class="interactive-container">
+                <h3>Интерактивная схема нервной системы</h3>
+                <p>Нажмите на кнопку, чтобы увидеть, как передается нервный импульс:</p>
+                <div class="controls">
+                    <button id="start-neural">Запустить передачу импульса</button>
+                    <button id="reset-neural">Сбросить</button>
+                </div>
+                <div id="neural-diagram" class="diagram">
+                    <div class="neuron" id="neuron1">
+                        <div class="axon"></div>
+                        <div class="synapse"></div>
+                    </div>
+                    <div class="neuron" id="neuron2">
+                        <div class="axon"></div>
+                        <div class="synapse"></div>
+                    </div>
+                    <div class="neuron" id="neuron3">
+                        <div class="axon"></div>
+                        <div class="synapse"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Контроль в мире систем</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startBtn = document.getElementById('start-neural');
+            const resetBtn = document.getElementById('reset-neural');
+            const neurons = [
+                document.getElementById('neuron1'),
+                document.getElementById('neuron2'),
+                document.getElementById('neuron3')
+            ];
+
+            startBtn.addEventListener('click', function() {
+                // Анимация передачи нервного импульса
+                neurons.forEach((neuron, index) => {
+                    setTimeout(() => {
+                        neuron.classList.add('active');
+                        setTimeout(() => {
+                            neuron.classList.remove('active');
+                        }, 500);
+                    }, index * 600);
+                });
+            });
+
+            resetBtn.addEventListener('click', function() {
+                neurons.forEach(neuron => {
+                    neuron.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

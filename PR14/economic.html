@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экономические системы</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .interactive-container {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid #4a6491;
+        }
+        
+        .diagram {
+            background: white;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        button {
+            background: #4a6491;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #3a5479;
+        }
+        
+        .image-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .image-item {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+        
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .market-chart {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            margin: 20px 0;
+            background: white;
+            border: 1px solid #ddd;
+        }
+        
+        .supply-line, .demand-line {
+            position: absolute;
+            width: 80%;
+            height: 2px;
+            left: 10%;
+        }
+        
+        .supply-line {
+            background: #e74c3c;
+            top: 30%;
+            transform: rotate(15deg);
+            transform-origin: left center;
+        }
+        
+        .demand-line {
+            background: #3498db;
+            top: 70%;
+            transform: rotate(-15deg);
+            transform-origin: left center;
+        }
+        
+        .equilibrium {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #2ecc71;
+            border-radius: 50%;
+        }
+        
+        .price-label, .quantity-label {
+            position: absolute;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .placeholder-img {
+            width: 100%;
+            height: 200px;
+            background: #e8f4f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            color: #4a6491;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Контроль в мире систем</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="biological.html">Биологические системы</a></li>
+                <li><a href="technical.html">Технические системы</a></li>
+                <li><a href="social.html">Социальные системы</a></li>
+                <li><a href="economic.html">Экономические системы</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Контроль в экономических системах</h2>
+            <p>Экономические системы представляют собой сложные механизмы распределения ресурсов, где контроль осуществляется через рыночные механизмы, конкуренцию и государственное регулирование.</p>
+            
+            <h3>Работа рынков</h3>
+            <p>Рыночный механизм основан на взаимодействии спроса и предложения, которые автоматически регулируют цены и объемы производства.</p>
+            
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="placeholder-img">Изображение рыночных процессов</div>
+                    <p class="image-caption">Взаимодействие покупателей и продавцов</p>
+                </div>
+            </div>
+
+            <h3>Конкуренция компаний</h3>
+            <p>Конкуренция стимулирует компании повышать эффективность, улучшать качество продукции и снижать цены для привлечения потребителей.</p>
+            
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="placeholder-img">Изображение конкурентной борьбы</div>
+                    <p class="image-caption">Стратегии компаний на рынке</p>
+                </div>
+            </div>
+
+            <h3>Регулирование правительством</h3>
+            <p>Государство осуществляет контроль через налоговую политику, законодательство и антимонопольные меры, обеспечивая стабильность экономики.</p>
+
+            <div class="interactive-container">
+                <h3>Механизм рыночного равновесия</h3>
+                <p>Используйте кнопки для изменения спроса и предложения:</p>
+                <div class="controls">
+                    <button id="increase-demand">Увеличить спрос</button>
+                    <button id="decrease-demand">Уменьшить спрос</button>
+                    <button id="increase-supply">Увеличить предложение</button>
+                    <button id="decrease-supply">Уменьшить предложение</button>
+                    <button id="reset-market">Сбросить</button>
+                </div>
+                <div id="market-diagram" class="diagram">
+                    <div class="market-chart">
+                        <div class="supply-line" id="supply-line"></div>
+                        <div class="demand-line" id="demand-line"></div>
+                        <div class="equilibrium" id="equilibrium-point"></div>
+                        <div class="price-label" style="right: 10px; top: 50%;">Цена</div>
+                        <div class="quantity-label" style="left: 50%; bottom: 10px;">Количество</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Контроль в мире систем</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const supplyLine = document.getElementById('supply-line');
+            const demandLine = document.getElementById('demand-line');
+            const equilibrium = document.getElementById('equilibrium-point');
+            
+            let supplyAngle = 15;
+            let demandAngle = -15;
+
+            function updateChart() {
+                supplyLine.style.transform = `rotate(${supplyAngle}deg)`;
+                demandLine.style.transform = `rotate(${demandAngle}deg)`;
+                
+                // Простой расчет точки равновесия
+                const eqX = 50 + (supplyAngle - demandAngle) * 0.5;
+                const eqY = 50 + (supplyAngle + demandAngle) * 0.3;
+                
+                equilibrium.style.left = `${eqX}%`;
+                equilibrium.style.top = `${eqY}%`;
+            }
+
+            document.getElementById('increase-demand').addEventListener('click', function() {
+                demandAngle = Math.max(demandAngle - 5, -30);
+                updateChart();
+            });
+
+            document.getElementById('decrease-demand').addEventListener('click', function() {
+                demandAngle = Math.min(demandAngle + 5, 0);
+                updateChart();
+            });
+
+            document.getElementById('increase-supply').addEventListener('click', function() {
+                supplyAngle = Math.min(supplyAngle + 5, 30);
+                updateChart();
+            });
+
+            document.getElementById('decrease-supply').addEventListener('click', function() {
+                supplyAngle = Math.max(supplyAngle - 5, 0);
+                updateChart();
+            });
+
+            document.getElementById('reset-market').addEventListener('click', function() {
+                supplyAngle = 15;
+                demandAngle = -15;
+                updateChart();
+            });
+
+            // Инициализация графика
+            updateChart();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Социальные системы</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .interactive-container {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid #4a6491;
+        }
+        
+        .diagram {
+            background: white;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        button {
+            background: #4a6491;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #3a5479;
+        }
+        
+        .image-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .image-item {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+        
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .decision-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .decision-step {
+            background: #4a6491;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin: 10px 0;
+            width: 200px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .decision-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: #4a6491;
+        }
+        
+        .decision-step:last-child::after {
+            display: none;
+        }
+        
+        .decision-step.active {
+            background: #e74c3c;
+            transform: scale(1.05);
+        }
+        
+        .placeholder-img {
+            width: 100%;
+            height: 200px;
+            background: #e8f4f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            color: #4a6491;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Контроль в мире систем</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="biological.html">Биологические системы</a></li>
+                <li><a href="technical.html">Технические системы</a></li>
+                <li><a href="social.html">Социальные системы</a></li>
+                <li><a href="economic.html">Экономические системы</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Контроль в социальных системах</h2>
+            <p>Социальные системы основаны на взаимодействии людей, где контроль осуществляется через нормы, правила, законы и социальные институты. Эти системы обеспечивают порядок и стабильность в обществе.</p>
+            
+            <h3>Принятие решений</h3>
+            <p>В социальных системах решения принимаются на различных уровнях - от индивидуального до государственного, с учетом множества факторов и интересов.</p>
+            
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="placeholder-img">Изображение процесса принятия решений</div>
+                    <p class="image-caption">Совещание и коллективное принятие решений</p>
+                </div>
+            </div>
+
+            <h3>Взаимодействие людей</h3>
+            <p>Социальный контроль осуществляется через коммуникацию, сотрудничество и координацию действий между членами общества.</p>
+            
+            <div class="image-container">
+                <div class="image-item">
+                    <div class="placeholder-img">Изображение социального взаимодействия</div>
+                    <p class="image-caption">Коммуникация в различных социальных группах</p>
+                </div>
+            </div>
+
+            <h3>Поддержание порядка</h3>
+            <p>Социальные институты (семья, школа, государство) обеспечивают соблюдение норм и правил, поддерживая стабильность системы.</p>
+
+            <div class="interactive-container">
+                <h3>Процесс принятия решений в организации</h3>
+                <p>Нажмите на кнопку, чтобы увидеть этапы принятия решения:</p>
+                <div class="controls">
+                    <button id="start-decision">Запустить процесс</button>
+                    <button id="reset-decision">Сбросить</button>
+                </div>
+                <div id="decision-diagram" class="diagram">
+                    <div class="decision-flow">
+                        <div class="decision-step" id="step1">Выявление проблемы</div>
+                        <div class="decision-step" id="step2">Сбор информации</div>
+                        <div class="decision-step" id="step3">Анализ вариантов</div>
+                        <div class="decision-step" id="step4">Принятие решения</div>
+                        <div class="decision-step" id="step5">Реализация</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Контроль в мире систем</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startBtn = document.getElementById('start-decision');
+            const resetBtn = document.getElementById('reset-decision');
+            const steps = [
+                document.getElementById('step1'),
+                document.getElementById('step2'),
+                document.getElementById('step3'),
+                document.getElementById('step4'),
+                document.getElementById('step5')
+            ];
+
+            startBtn.addEventListener('click', function() {
+                steps.forEach((step, index) => {
+                    setTimeout(() => {
+                        step.classList.add('active');
+                    }, index * 800);
+                });
+            });
+
+            resetBtn.addEventListener('click', function() {
+                steps.forEach(step => {
+                    step.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

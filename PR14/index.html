@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контроль в мире систем - Главная</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .intro {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .systems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .system-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .system-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .system-card a {
+            display: inline-block;
+            background: #4a6491;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .system-card a:hover {
+            background: #3a5479;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Контроль в мире систем</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="biological.html">Биологические системы</a></li>
+                <li><a href="technical.html">Технические системы</a></li>
+                <li><a href="social.html">Социальные системы</a></li>
+                <li><a href="economic.html">Экономические системы</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Изучение контроля в различных видах систем</h2>
+            <p>Этот сайт посвящен исследованию принципов контроля и управления в различных типах систем - от биологических организмов до сложных социальных и экономических структур. Узнайте, как организованы процессы регулирования в разных сферах жизни.</p>
+            
+            <div class="systems-grid">
+                <div class="system-card">
+                    <h3>Биологические системы</h3>
+                    <p>Изучите механизмы регуляции в живых организмах - от клеточного уровня до целых экосистем.</p>
+                    <a href="biological.html">Узнать больше</a>
+                </div>
+                <div class="system-card">
+                    <h3>Технические системы</h3>
+                    <p>Познакомьтесь с принципами управления в технических устройствах и автоматизированных системах.</p>
+                    <a href="technical.html">Узнать больше</a>
+                </div>
+                <div class="system-card">
+                    <h3>Социальные системы</h3>
+                    <p>Исследуйте механизмы контроля и регулирования в обществе и социальных группах.</p>
+                    <a href="social.html">Узнать больше</a>
+                </div>
+                <div class="system-card">
+                    <h3>Экономические системы</h3>
+                    <p>Узнайте о принципах регулирования экономических процессов и рыночных механизмах.</p>
+                    <a href="economic.html">Узнать больше</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Контроль в мире систем</p>
+    </footer>
+</body>
+</html>
